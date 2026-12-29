@@ -1,40 +1,7 @@
-# Traditional Indian Ghati Clock — source copy record
+# Source record
 
-This repository now contains its own implementation of provider `indian-ghati`, its required supporting C code and headers, a one-provider build, and copy-regression fixtures.
+This C++20 revision replaces the provider and private implementation in [Clock-Indian-Ghati 1.0.12](https://github.com/Infiltrator-Projects/Clock-Indian-Ghati/tree/dcb2b927fb751d51387dd8df1dcb071f569e889b). It retains the stable resource identity, versioned C symbols, licence and original reference and accuracy fixtures. The baseline [source record](https://github.com/Infiltrator-Projects/Clock-Indian-Ghati/tree/dcb2b927fb751d51387dd8df1dcb071f569e889b/SOURCE.md), [manifest](https://github.com/Infiltrator-Projects/Clock-Indian-Ghati/tree/dcb2b927fb751d51387dd8df1dcb071f569e889b/SOURCE-MANIFEST.json) and [audit](https://github.com/Infiltrator-Projects/Clock-Indian-Ghati/tree/dcb2b927fb751d51387dd8df1dcb071f569e889b/FORENSIC-AUDIT.json) remain available at the original commit.
 
-## Origin and scope
+The private solar arithmetic draws on the project’s C++20 [Apparent Solar Clock](https://github.com/Infiltrator-Projects/Clock-Solar/tree/3c067afe80cebc99b0ccea9a4eae68683ad24f04). The package workflow follows the same independent clock family. No other clock module is loaded. The generic ABI and tooling remain pinned to [Common 1.19.98](https://github.com/Infiltrator-Projects/Libraries/tree/d86d4861c71677421f9e2ce2eb9899d02f3164ed). This repository does not change that project.
 
-- **Source:** [Libraries/Common 1.19.78](https://github.com/Infiltrator-Projects/Libraries/tree/8d60662114e3052380f6f88ad3cacd9732ae7131).
-- **Source revision:** `8d60662114e3052380f6f88ad3cacd9732ae7131`.
-- **Original entry:** `resources/temporal/src/clocks/solar-origin-clock.c`.
-- **Local entry:** `src/provider.c`.
-- **Output:** `Traditional Indian Ghati Clock.so`.
-- **Native resource path:** `/System/Resources/Clocks/Traditional Indian Ghati Clock.so`.
-- **Original Common code:** retained unchanged. The original extraction was a copy, not a removal. Independent packaging now transfers only this installed module through dpkg; Common source remains retained.
-
-Combined source files were selected for this provider and split by keeping its existing operations, data and required helper definitions. Inactive provider branches and unreachable definitions were removed. Shared arithmetic, formatting, localization and runtime-bridge helpers are intentionally copied into every repository that needs them. The local build uses only this repository's source and platform dependencies; it does not fetch or link a Common checkout/archive.
-
-Public Common ABI headers retain compatibility declarations. Those declarations do not install or implement the other providers. The built module exports only its metadata entry and its `clock` operation-table entry. Existing notices and the original GPL license are retained.
-
-`SOURCE-MANIFEST.json` records original paths, original/copy hashes, selected definitions and the build configuration. Its hashes identify this initial extraction; later local edits legitimately change the copied hashes.
-
-## Build and check
-
-Use a C11 compiler, GNU Make, pkg-config and the pinned Common submodule. This clock requires no ICU development package.
-
-```sh
-make
-make check
-```
-
-The build directly creates `build/Traditional Indian Ghati Clock.so`. The clock calculates and formats time locally. See `docs/PACKAGING.md` for the release process.
-
-## Recorded checks
-
-- Independent build with strict C11 warnings treated as errors.
-- Metadata, stable ID, canonical name, callback ABI and export checks.
-- **608** observations matched the original Common-built provider, including applicable conversion, formatting, navigation, timing and invalid-input cases.
-- **84** provider-specific regression fixtures are retained under `tests/`.
-- Common's existing calendar and clock module suites passed against the complete set of 54 independently built copies: **6 calendar tests and 16 clock tests**.
-
-See `VALIDATION-RESULTS.json` for the tested host and exact source revision. This verifies the copy against the existing implementation; it is not an additional historical-fidelity audit or a cross-platform release qualification.
+[Source inventory](SOURCE-MANIFEST.json) · [Manual](docs/GUIDE.pdf) · [Runtime input hashes](docs/PROVIDER.sha256) · [Release inputs](docs/RELEASE.sha256)

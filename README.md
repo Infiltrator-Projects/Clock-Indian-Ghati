@@ -1,59 +1,46 @@
 # Traditional Indian Ghati Clock
 
-**InfiltratorOS clock resource** · **Stable ID:** `indian-ghati` · **Module:** `Traditional Indian Ghati Clock.so`
+Measure time since the latest calculated sunrise at the supplied coordinates. Each ghaṭī contains 60 pala. One pala lasts 24 ordinary seconds.
 
-Sixty ghaṭī per mean day with pala subdivisions, counted from computed sunrise.
+An hour after sunrise, the display reads **2 ghaṭī · 30 pala**. The next sunrise resets both fields. The count may pass 59 ghaṭī. With no usable sunrise in the five-date window, the clock displays `N/A GH`. Invalid coordinates are rejected. Seconds and civil time-zone settings do not affect the reading.
 
-**Historical scope/accuracy:** Uses a modern solar sunrise calculation, not an independently attested local historic instrument.
+[Illustrated guide](docs/GUIDE.pdf) · [How it works](docs/MODEL.md) · [Comparison with 1.0.12](docs/COMPARISON.md) · [Releases](https://github.com/Infiltrator-Projects/Clock-Indian-Ghati/releases)
 
-**Intended installation:** `/System/Resources/Clocks/Traditional Indian Ghati Clock.so` (case-sensitive)
+## Compatibility
 
-The clock owns both its notation and next-visible-tick scheduling. Its output needs valid geographic coordinates; missing/invalid coordinates are unavailable, not an implicit Greenwich location. Undefined solar crossings at extreme latitudes must be reported as unavailable rather than invented.
+| Item | Value |
+|---|---|
+| Stable ID | `indian-ghati` |
+| Interface | Infiltratr temporal clock provider v1, two C entry points |
+| Installed module | `/System/Resources/Clocks/Traditional Indian Ghati Clock.so` |
+| Installed manual | `/System/Resources/Documentation/Clock-Indian-Ghati.pdf` |
+| Runtime dependencies | None |
+| Language | C++20 |
 
-## Status
+## Build and test
 
-**Independent source, native installation and releases.** This repository contains the implementation of `indian-ghati`, the supporting code it needs, a one-provider `Makefile` and focused regression fixtures. The initial extraction was based on Common 1.19.78; current builds link the authoritative Common submodule pinned by the Makefile.
+Use Linux with Git, GCC and G++, Make, binutils, Bash and Debian packaging tools. Initialise the pinned Common submodule for the ABI, build utilities and independent consumer tests.
 
-Run `make` to produce `build/Traditional Indian Ghati Clock.so` and `make check` to run this provider's checks. The pinned Common submodule is required. Independent releases now provide a portable amd64 Debian package, a lightweight hardware-native network installer; GitHub supplies the automatic tag source ZIP. The original Common source is retained.
+```sh
+git submodule update --init -- common
+make -j4
+make check
+make audit-authorities
+make sanitise
+```
 
-See [source provenance and build details](SOURCE.md), [source manifest](SOURCE-MANIFEST.json) and [recorded validation](VALIDATION-RESULTS.json).
+The default output is `build/Traditional Indian Ghati Clock.so`. The original 164 fixtures remain unchanged. The [extended tests](docs/VALIDATION.md) compare the installed interface with a separate calculation. A reference comparison checks the documented model, with the [historical and numerical limits](docs/FORENSIC-AUDIT.md) shown separately.
 
-## Documentation
+## Packages
 
-- [Model and evidence](docs/MODEL.md)
-- [Architecture and ownership](docs/ARCHITECTURE.md)
-- [Validation requirements](docs/VALIDATION.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Documentation index](docs/README.md)
+`make release` creates a portable amd64 Debian package and an exact-source native installer in an empty `dist/`. The installer builds for the local CPU, trains a two-pass profile and installs through the package manager. To build into a folder without installing, use the following command with the matching installer.
 
-## Existing authoritative sources
+```sh
+bash clock-indian-ghati-1.0.13-native-installer.run --profile aggressive --build-only --output ./packages
+```
 
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
+The native version has a `+native1` suffix. Both packages own only the two files listed above and support transfer from `infiltrator-calendar-resources`. [Packaging and ownership tests](docs/PACKAGING.md) cover the system worker, upgrade and removal.
 
-## Independent forensic audit
+The pinned Common renderer creates the manual from [GUIDE.json](docs/GUIDE.json). The [vector illustration](docs/ILLUSTRATION.svg) shows elapsed minutes and the corresponding ghaṭī and pala from sunrise. Both packages verify the reviewed PDF byte for byte.
 
-See [audit findings](docs/FORENSIC-AUDIT.md) for corrections, numerical-model limits and unresolved authority disagreements. A successful build is not a historical-accuracy certificate.
-
-## Release and installation
-
-Run `make release` to qualify and create exactly two uploaded assets in `dist/`: a portable amd64 `.deb` and a text-only `-native-installer.run`. Linux releases are built and installed by GitHub Actions before publication.
-
-Run the downloaded `.run --profile aggressive` as an ordinary user. It provisions missing build prerequisites, compiles for the local CPU with `-O3`, LTO and measured two-pass PGO, checks the final module, then installs a native Debian package through sudo. InfiltratorOS invokes `--profile aggressive --system-package-mode` from its serialized installation worker. `--build-only --output DIRECTORY` qualifies a native package without installing it.
-
-Each package owns only this provider and its passive documentation. Its `Replaces` declaration transfers this module from `infiltrator-calendar-resources` on existing machines; other modules and Common source remain intact. Native package versions use `+native1` so a same-version generic package does not replace a local optimized build. See [packaging details](docs/PACKAGING.md).
-
-## Installed documentation
-
-Only the clock .so in /System/Resources/Clocks/ and its illustrated PDF in
-/System/Resources/Documentation/Clock-Indian-Ghati.pdf are installed. Developer records
-stay in GitHub; native build evidence is in Debian control metadata.
-
-The native RUN downloads the exact provider commit and pinned Common submodule, verifies their identities and builds locally. No source or binary payload is embedded.
-
-## User manual
-
-The installed PDF is generated from [docs/GUIDE.json](docs/GUIDE.json) using the pinned Common renderer.
+[Documentation index](docs/README.md) · [Source and provenance](SOURCE.md) · [GPL-3.0-or-later](LICENSE)

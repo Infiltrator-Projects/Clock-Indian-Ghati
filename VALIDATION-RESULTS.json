@@ -1,35 +1,67 @@
 {
-  "source_revision": "8d60662114e3052380f6f88ad3cacd9732ae7131",
-  "source_version": "1.19.78",
-  "date": "2026-10-27",
-  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
-  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
-  "independent_source_build": true,
-  "strict_c11_warnings_as_errors": true,
-  "common_checkout_or_archive_required_by_build": false,
-  "comparison": {
-    "repository": "Clock-Indian-Ghati",
-    "compared_observations": 608,
-    "retained_fixtures": 84,
-    "exports": [
-      "infiltratr_temporal_clock_provider_v1",
-      "infiltratr_temporal_resource_metadata_v1"
-    ],
-    "abi_identical": true,
-    "behaviour_identical": true
+  "id": "indian-ghati",
+  "version": "1.0.13",
+  "original_version": "1.0.12",
+  "baseline": {
+    "module_bytes": 14472,
+    "guide_bytes": 4972,
+    "total_bytes": 19444,
+    "module_sha256": "93e668b52f0ad34fd0811b7403f5bb22428e63ac994149241faace37323b11a6",
+    "guide_sha256": "dc468c4b136c938f733a6302a1e56851a3dd50f9e7d018236926d797321e50f9"
   },
-  "original_module_suites_against_copied_binaries": [
+  "candidate": {
+    "module_bytes": 13504,
+    "guide_bytes": 9045,
+    "total_bytes": 22549,
+    "module_sha256": "31536d7c9304c7d4154f50a687417dc7cc6bf5a25641676daa3356255c015ed4",
+    "guide_sha256": "89f64a2ff34c6eb50c59445df79063b36ad601588b4f2286c68dce378435ad52"
+  },
+  "host": {
+    "architecture": "x86_64",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "compiler": "GCC 14.2.0",
+    "mode": "portable",
+    "iterations": 18000,
+    "rounds": 9,
+    "measure": "median of alternating batch averages, nanoseconds per call"
+  },
+  "fixture_counts": {
+    "reference": 84,
+    "accuracy": 80
+  },
+  "extended": {
+    "label_checks": 682444,
+    "timer_checks": 341222,
+    "short_buffer_checks": 392,
+    "polar_return_checks": 144,
+    "sunrises": 9909,
+    "returns": 24
+  },
+  "benchmark": [
     {
-      "suite": "test-calendars",
-      "exit": 0,
-      "passed_tests": 6
+      "case": "format-ghati",
+      "base_ns": 2206.8,
+      "new_ns": 499.85,
+      "speedup": 4.41,
+      "base_min": 1903.71,
+      "base_max": 2527.46,
+      "new_min": 285.63,
+      "new_max": 685.42
     },
     {
-      "suite": "test-clocks",
-      "exit": 0,
-      "passed_tests": 16
+      "case": "timer-ghati",
+      "base_ns": 25201.37,
+      "new_ns": 230.47,
+      "speedup": 109.35,
+      "base_min": 22103.88,
+      "base_max": 40100.96,
+      "new_min": 187.17,
+      "new_max": 464.34
     }
   ],
-  "common_modified": false,
-  "limitation": "These checks qualify the source copy on the recorded Linux host. No new historical audit, cross-platform release, installer, package handover, or release artifact is claimed."
+  "elf": {
+    "versioned_exports": 2,
+    "imports": 0,
+    "needed": 0
+  }
 }

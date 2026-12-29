@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595pt" height="842pt" viewBox="0 0 595 842"
+     font-family="Liberation Sans" text-anchor="middle" font-weight="bold">
+  <title>One hour from sunrise</title>
+  <desc>At sunrise the count is zero. After 24 minutes it reads one ghati. After an hour it reads two ghati and thirty pala.</desc>
+  <g transform="translate(492 255)">
+    <circle r="44" fill="#edf5f7"/>
+    <path d="M-24,1 A24,24 0 0 1 24,1" fill="#f3a437"/>
+    <path d="M0,-37 v8 M-35,-12 l7,3 M35,-12 l-7,3 M-24,-28 l6,6 M24,-28 l-6,6" stroke="#d4772a" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-37,2 H37 M-27,9 H27 M-16,16 H16" stroke="#217376" stroke-width="2.6" stroke-linecap="round"/>
+    <text y="32" font-size="9" fill="#20334e">SUNRISE</text>
+  </g>
+  <rect x="55" y="695" width="485" height="82" rx="3" fill="#20334e"/>
+  <g fill="#f5cd91" font-size="10.5">
+    <text x="116" y="715">At sunrise</text>
+    <text x="257" y="715">24 minutes</text>
+    <text x="469" y="715">60 minutes</text>
+  </g>
+  <path d="M116,733 H469" stroke="#8ce8e0" stroke-width="2"/>
+  <path d="M187,730 V736 M328,730 V736 M398,730 V736" stroke="#8ce8e0" stroke-width="1.4"/>
+  <g fill="#f5cd91"><circle cx="116" cy="733" r="4"/><circle cx="257" cy="733" r="4"/><circle cx="469" cy="733" r="4"/></g>
+  <g fill="#fff" font-size="12.5">
+    <text x="116" y="759">0 ghati · 0 pala</text>
+    <text x="257" y="759">1 ghati · 0 pala</text>
+    <text x="469" y="759">2 ghati · 30 pala</text>
+  </g>
+</svg>
