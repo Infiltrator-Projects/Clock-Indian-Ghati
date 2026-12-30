@@ -1,6 +1,6 @@
 # Traditional Indian Ghati Clock · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 Ghaṭī, also called ghaṭikā, belongs to a family of Indian time measures associated with water clocks. Sixty ghaṭī divide a nominal day. A pala is one sixtieth of a ghaṭī. The origin here is the most recent local sunrise. The arithmetic measures elapsed uniform time.
 
