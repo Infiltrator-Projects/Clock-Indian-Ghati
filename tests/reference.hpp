@@ -1,91 +1,64 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
-// Independent oracle. Gregorian conversions and trigonometry use the
-// host's standard library in the test executable only.
 #include <cmath>
-#include <ctime>
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
+#include <chrono>
 #include <numbers>
+#include <bitset>
 #include <string>
-#include <optional>
-
-namespace ref {
-using Time = std::int64_t;
-inline constexpr Time day = 86'400'000'000;
-inline constexpr Time second = 1'000'000;
-inline constexpr Time epoch = 1704067200000000LL; // 1 January 2024
-inline constexpr double pi = std::numbers::pi;
-
-struct Solar {
-    std::tm date{};
-    double gamma;
-    double minutes;
-    double utc;
-    explicit Solar(Time t)
-    {
-        const std::time_t s = t/second - (t%second < 0);
-        if (!gmtime_r(&s,&date)) std::abort();
-        const int y = date.tm_year+1900;
-        const int days = 365 + (y%4==0 && (y%100!=0 || y%400==0));
-        const auto f = (t%second + second)%second;
-        utc = date.tm_hour*3600 + date.tm_min*60 + date.tm_sec + f/1e6;
-        gamma = 2*pi*(date.tm_yday + (utc-43200)/86400) / days;
-        minutes = 229.18*(0.000075+0.001868*std::cos(gamma)-0.032077*std::sin(gamma)
-                         -0.014615*std::cos(2*gamma)-0.040849*std::sin(2*gamma));
-    }
-};
-inline constexpr auto id = "indian-ghati";
-inline constexpr auto name = "Traditional Indian Ghati Clock";
-inline constexpr bool location = true;
-inline constexpr Time first = INT64_MIN + day*3, last = INT64_MAX-day*3;
-inline constexpr Time step = 24*second;
-
-// Return the event relative to the nominated UTC date, avoiding
-// absolute timestamp addition outside the supported range.
-inline std::optional<Time> rise(Time midnight, double latitude, double longitude)
-{
-    const Solar s(midnight+day/2);
-    const double g = s.gamma;
-    const double dec = 0.006918-0.399912*std::cos(g)+0.070257*std::sin(g)
-        -0.006758*std::cos(2*g)+0.000907*std::sin(2*g)
-        -0.002697*std::cos(3*g)+0.00148*std::sin(3*g);
-    const double a = latitude*(pi/180);
-    const double divisor = std::cos(a)*std::cos(dec);
-    if (std::abs(divisor)<1e-12) return {};
-    const double cosine = std::sin(-0.833*pi/180)/divisor-std::tan(a)*std::tan(dec);
-    if (std::abs(cosine)>1) return {};
-    return std::llround((43200-240*longitude-60*s.minutes-43200*std::acos(cosine)/pi)*1e6);
+#include <cstdint>
+using S=std::string;
+using Time=std::int64_t;
+struct Input { Time time; int offset; double north,east; bool fine,vertical; };
+constexpr Time day=86400000000LL, second=1000000;
+Time mod(Time t,Time unit) {return (t%unit+unit)%unit;}
+Time floor_div(Time t,Time unit) {return t/unit-(t%unit<0);}
+S pad(Time n,int width=2){
+    auto t=std::to_string(n);
+    while(int(t.size())<width) t.insert(t.begin(),'0');
+    return t;
+}
+S hms(Time s,Input x) {
+    const char sep=x.vertical?'\n':':';
+    return pad(s/3600)+sep+pad(s/60%60)+(x.fine?sep+pad(s%60):"");
+}
+// UTC ordinal from the standard civil calendar, with long-double harmonics.
+using Real=long double;
+constexpr Real rad=std::numbers::pi_v<Real>/180;
+struct Solar {Real equation,delta;};
+Solar sun(Time days, Real fraction) {
+    using namespace std::chrono;
+    sys_days now{std::chrono::days{days}};
+    auto y=year_month_day(now).year();
+    auto start=sys_days(y/January/1),end=sys_days((y+years{1})/January/1);
+    Real g=360*rad*((now-start).count()+fraction-0.5L)/(end-start).count();
+    auto c=[&](int n){return std::cos(g*n);};
+    auto s=[&](int n){return std::sin(g*n);};
+    return {229.18L*(75+1868*c(1)-32077*s(1)-14615*c(2)-40849*s(2))/1e6L,
+            (6918-399912*c(1)+70257*s(1)-6758*c(2)+907*s(2)-2697*c(3)+1480*s(3))/1e6L};
+}
+Real cosine(Real latitude,Real altitude,Real delta) {
+    auto a=std::sin(altitude*rad)-std::sin(latitude*rad)*std::sin(delta);
+    auto b=std::cos(latitude*rad)*std::cos(delta);
+    return std::abs(b)<1e-12L ? (a<0?-2:2) : a/b;
+}
+Real apparent(Input x,Real east) {
+    const Real f=Real(mod(x.time,day))/day;
+    return f*86400+east*240+60*sun(floor_div(x.time,day),f).equation;
 }
 
-struct Value {
-    Time age = -1, change = 60*second;
-    Value(Time t, double lat, double lon)
-    {
-        const Time part = (t%day+day)%day;
-        bool oldest=false;
-        for (int i=-2; i<=2; ++i) {
-            const Time offset = day*i-part;
-            const auto r = rise(t+offset,lat,lon);
-            if (!r) continue;
-            const auto delta = offset+*r;
-            if (delta>0) change=std::min(change,delta);
-            else {
-                age=-delta;
-                oldest=(i==-2);
-            }
-        }
-        if (oldest) change=std::min(change,day-part);
-        if (age>=0) change=std::min(change,step-age%step);
+S reading(Input x) {
+    [[maybe_unused]] const S gap=x.vertical?"\n":" ",dot=x.vertical?"\n":" · ",sep=x.vertical?"\n":":";
+    [[maybe_unused]] const Time local=mod(x.time%day+second*x.offset,day);
+    Time elapsed=INT64_MAX;
+    for(int index=-2;index<=2;++index) {
+        auto noon=sun(floor_div(x.time,day)+index,0.5L);
+        auto h=cosine(x.north,-0.833L,noon.delta);
+        if(std::abs(h)>1) continue;
+        Real minutes=720-4.L*x.east-noon.equation - 4*std::acos(h)/rad;
+        Time since=mod(x.time,day)-index*day-std::llround(minutes*60*second);
+        if(since>=0) elapsed=std::min(elapsed,since);
     }
-
-    std::string display(bool, bool vertical) const
-    {
-        if (age<0) return vertical?"N/A\nGH":"N/A GH";
-        const auto whole = age/second;
-        return std::to_string(whole/1440) + (vertical?" ghaṭī\n":" ghaṭī · ")
-             + std::to_string(whole/24%60) + " pala";
-    }
-};
-} // namespace ref
+    if(elapsed==INT64_MAX) return "N/A"+gap+"GH";
+    Time count=elapsed/(24*second);
+    return std::to_string(count/60)+" ghaṭī"+(x.vertical?"\n":" · ")+std::to_string(count%60)+" pala";
+}

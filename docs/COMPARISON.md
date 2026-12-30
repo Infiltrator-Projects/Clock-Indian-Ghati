@@ -1,3 +1,5 @@
+> These timings describe a prior release. For the current workload see the [benchmark procedure](reference/REBUILD.md).
+
 # Traditional Indian Ghati Clock comparison
 
 The original was the [published portable 1.0.12 package](https://github.com/Infiltrator-Projects/Clock-Indian-Ghati/releases/tag/v1.0.12). The comparison used the stripped module from a local portable 1.0.13 package. The original archive matched its GitHub release digest.
