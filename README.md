@@ -2,9 +2,9 @@
 
 Ghaṭī, also called ghaṭikā, belongs to a family of Indian time measures associated with water clocks. Sixty ghaṭī divide a nominal day. A pala is one sixtieth of a ghaṭī. The origin here is the most recent local sunrise. The arithmetic measures elapsed uniform time.
 
-The InfiltratorOS clock resource `indian-ghati` implements the rules in the [Traditional Indian Ghati Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
+The InfiltratorOS clock resource `indian-ghati` implements the rules in the [Traditional Indian Ghati Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure and tests.
 
-- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=13) from page 13
+- [History, cultural use and regional variants](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=13) from page 13
 - [Source history](SOURCE.md)
 
 ## Build and verify

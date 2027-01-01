@@ -7,7 +7,6 @@
   "model": "Enter latitude and longitude. A computed sunrise resets the count. Vertical mode puts the two units on separate lines. The seconds switch has no effect.",
   "limits": "The count may exceed 59 ghati. N/A GH means no usable sunrise in five dates. Terrain and weather are excluded.",
   "sources": [
-    "NOAA Global Monitoring Laboratory, General Solar Position Calculations",
     "Clock-Indian-Ghati, docs/MODEL.md"
   ]
 }
