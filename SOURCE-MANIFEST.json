@@ -32,8 +32,8 @@
   ],
   "runtime_dependencies": [],
   "installed_files": [
-    "/System/Resources/Clocks/Traditional Indian Ghati Clock.so",
-    "/System/Resources/Documentation/Clock-Indian-Ghati.pdf"
+    "/System/Libraries/Clocks/Traditional Indian Ghati.so",
+    "/System/Resources/Manuals/Clocks/Traditional Indian Ghati.pdf"
   ],
   "source_origin": "8d60662114e3052380f6f88ad3cacd9732ae7131"
 }

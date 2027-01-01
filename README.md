@@ -23,3 +23,7 @@ The portable resource is `build/Traditional Indian Ghati Clock.so`. Use `make de
 ## Model boundary
 
 The earliest and latest three days of the signed timestamp range are excluded to leave room for the search. A previous crossing can stay usable for part of the polar transition. Once the event leaves the five-date window the unavailable result is N/A GH. Runtime civil offset has no role.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/Traditional Indian Ghati.so` and `/System/Resources/Manuals/Clocks/Traditional Indian Ghati.pdf`. The package identifier remains `clock-indian-ghati`.
